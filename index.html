@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Face Recognition Attendance System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <strong>FaceAttend</strong>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#stack">Tech</a>
+    <a href="#install">Install</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Attendance by face or by ID card.</h1>
+  <p>A dual-mode system that identifies people with ArcFace embeddings, or reads the registration number from a card with OCR, then logs attendance automatically.</p>
+  <a class="btn" href="https://github.com/Jawerchy/Face-Recognition-Attendance-System">View on GitHub</a>
+  <a class="btn ghost" href="#install">Get started</a>
+  <img class="shot" src="screenshot.jpg" alt="Gradio interface of the attendance system">
+</section>
+
+<section id="features">
+  <h2>Features</h2>
+  <div class="grid">
+    <div class="card"><h3>Face mode</h3><p>Upload a photo. The face is matched against stored ArcFace embeddings and attendance is recorded with a confidence score.</p></div>
+    <div class="card"><h3>Card mode</h3><p>Upload a card image. Tesseract OCR extracts the registration or roll number and marks attendance.</p></div>
+    <div class="card"><h3>Attendance records</h3><p>Records are kept in a Pandas DataFrame and can be refreshed and viewed in the interface.</p></div>
+    <div class="card"><h3>Simple interface</h3><p>A Gradio web UI with one tab per mode. No front-end code to maintain.</p></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Enroll.</b> Place student photos in the <code>dataset/</code> folder. Embeddings are generated and cached.</li>
+    <li><b>Train.</b> <code>train_arcface_classifier.py</code> fits a scikit-learn classifier on the embeddings.</li>
+    <li><b>Recognize.</b> A submitted image is embedded and classified. Low-confidence matches are rejected.</li>
+    <li><b>Record.</b> The matched student ID is written to the attendance log.</li>
+  </ol>
+</section>
+
+<section id="stack">
+  <h2>Technology</h2>
+  <div class="tags">
+    <span>ArcFace</span><span>InsightFace</span><span>PyTorch</span><span>scikit-learn</span>
+    <span>Tesseract OCR</span><span>Pandas</span><span>Pillow</span><span>Gradio</span>
+  </div>
+</section>
+
+<section id="install">
+  <h2>Install</h2>
+  <pre><code>git clone https://github.com/Jawerchy/Face-Recognition-Attendance-System.git
+cd Face-Recognition-Attendance-System
+pip install -r requirements.txt
+python app.py</code></pre>
+  <p class="note">Card mode also needs the Tesseract OCR binary installed on your system. Add student photos to <code>dataset/</code> before the first run.</p>
+</section>
+
+<footer>MIT licensed. Source on <a href="https://github.com/Jawerchy/Face-Recognition-Attendance-System">GitHub</a>.</footer>
+</body>
+</html>
